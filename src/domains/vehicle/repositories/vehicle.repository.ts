@@ -67,4 +67,9 @@ export class VehicleRepository implements IVehicleRepository {
     const data = await this.vehicleModel.findOne({ _id: id }).lean();
     return data as VehicleDto | null;
   }
+
+  async deleteById(id: string): Promise<boolean> {
+    const result = await this.vehicleModel.deleteOne({ _id: id });
+    return result.deletedCount > 0;
+  }
 }

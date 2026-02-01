@@ -6,4 +6,5 @@ export interface IVehicleRepository {
   create(entity: VehicleEntity): Promise<VehicleDto>;
   findAll(filters: FilterVehicleDto): Promise<Array<VehicleDto> | null>;
   findById(id: string): Promise<VehicleDto | null>;
+  deleteById(id: string): Promise<boolean>;
 }

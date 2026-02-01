@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  Query,
+} from '@nestjs/common';
 
 import { VehicleRepository } from './repositories/vehicle.repository';
 import type { VehicleEntity } from './domain/entities/vehicle.entity';
@@ -26,5 +34,10 @@ export class VehicleController {
   @Get('/:id')
   findById(@Param('id') id: string) {
     return this.vehicleRepository.findById(id);
+  }
+
+  @Delete('/:id')
+  deleteById(@Param('id') id: string) {
+    return this.vehicleRepository.deleteById(id);
   }
 }
